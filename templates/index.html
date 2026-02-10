@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Risk Prediction</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h3 class="card-title mb-3 text-center">
+                        ❤️ Heart Disease Risk Prediction
+                    </h3>
+
+                    <p class="text-muted text-center mb-4">
+                        This tool provides an early risk assessment based on clinical attributes.
+                        <br>
+                        <small><em>Not a medical diagnosis, only used for decision support.</em></small>
+                        <small><em>For medical advice, consult a healthcare professional.</em></small>
+                    </p>
+
+                    <form method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Age</label>
+                                <input type="number" name="age" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sex</label>
+                                <select name="sex" class="form-select" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Male</option>
+                                    <option value="0">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Chest Pain Type</label>
+                                <select name="cp" class="form-select" required>
+                                    <option value="0">Typical Angina</option>
+                                    <option value="1">Atypical Angina</option>
+                                    <option value="2">Non-anginal Pain</option>
+                                    <option value="3">Asymptomatic</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Resting Blood Pressure</label>
+                                <input type="number" name="trestbps" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Cholesterol</label>
+                                <input type="number" name="chol" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Fasting Blood Sugar</label>
+                                <select name="fbs" class="form-select" required>
+                                    <option value="1">> 120 mg/dl</option>
+                                    <option value="0">≤ 120 mg/dl</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Max Heart Rate</label>
+                                <input type="number" name="thalach" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Exercise-induced Angina</label>
+                                <select name="exang" class="form-select" required>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">ST Depression</label>
+                                <input type="number" step="0.1" name="oldpeak" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Number of Major Vessels</label>
+                                <input type="number" name="ca" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+
+                            <label class="form-label">Resting ECG Result</label>
+                            <select name="restecg" class="form-select" required>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label">ST Segment Slope</label>
+                            <select name="slope" class="form-select" required>
+                                <option value="0">Upsloping</option>
+                                <option value="1">Flat</option>
+                                <option value="2">Downsloping</option>
+                            </select>
+                        </div>
+
+
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button class="btn btn-primary btn-lg">
+                                Predict Risk
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+<h6 class="text-muted">Clinical Feature Descriptions</h6>
+<ul class="small text-muted">
+    <li><strong>CP (Chest Pain Type)</strong>:
+        Type of chest pain experienced by the patient.
+    </li>
+    <li><strong>Trestbps</strong>:
+        Resting blood pressure (in mm Hg).
+    </li>
+    <li><strong>Chol</strong>:
+        Serum cholesterol level (mg/dl).
+    </li>
+    <li><strong>FBS</strong>:
+        Fasting blood sugar &gt; 120 mg/dl (1 = true, 0 = false).
+    </li>
+    <li><strong>RestECG</strong>:
+        Resting electrocardiographic results.
+    </li>
+    <li><strong>Thalach</strong>:
+        Maximum heart rate achieved.
+    </li>
+    <li><strong>Exang</strong>:
+        Exercise-induced angina (1 = yes, 0 = no).
+    </li>
+    <li><strong>Oldpeak</strong>:
+        ST depression induced by exercise.
+    </li>
+    <li><strong>CA</strong>:
+        Number of major vessels colored by fluoroscopy.
+    </li>
+    <li><strong>Thal</strong>:
+        Thalassemia blood disorder status.
+    </li>
+    <li><strong>Slope</strong>:
+    Slope of the peak exercise ST segment (Upsloping, Flat, Downsloping).
+</li>
+
+</ul>
+    
+
+                    {% if prediction %}
+                        <div class="alert mt-4 {% if 'High' in prediction %}alert-danger{% else %}alert-success{% endif %}">
+                            <h5 class="mb-1">Prediction Result</h5>
+                            <p class="mb-1"><strong>{{ prediction }}</strong></p>
+                            <p class="mb-0">Risk Probability: <strong>{{ probability }}%</strong></p>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <p class="text-center text-muted mt-3">
+                © 2026 Heart Disease Prediction System
+            </p>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
